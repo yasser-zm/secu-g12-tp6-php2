@@ -1,0 +1,180 @@
+/* etape 1 : mise en forme du tableau crud-persons */
+
+/* le conteneur (id table_container) sert a centrer le tableau au milieu de la page
+   et a mettre calibri comme premiere police pour tout ce qu il contient */
+#table_container {
+    font-family: Calibri, Arial, sans-serif;
+    width: 700px;
+    margin: 40px auto;   /* auto a gauche et a droite = centre */
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* le tableau prend toute la largeur du conteneur, bordures collees entre elles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* entete : fond bleu, texte blanc centre */
+th {
+    background-color: #0077b6;
+    color: white;
+    font-size: 13px;
+    padding: 10px;
+    text-align: center;
+}
+
+/* cellules : petite police, espace a l interieur, fine bordure grise */
+td {
+    font-size: 13px;
+    padding: 10px;
+    border: 1px solid #e6e6e6;
+}
+
+/* colonnes numero et points : etroites, texte centre */
+.col_number {
+    width: 60px;
+    text-align: center;
+}
+
+/* colonnes nom et prenom : texte aligne a gauche (elles prennent la place qui reste) */
+.col_text {
+    text-align: left;
+}
+
+/* colonne select : etroite, case a cocher centree */
+.col_chkbox {
+    width: 70px;
+    text-align: center;
+}
+
+/* etape 4 : espace resume sous le tableau */
+/* barre grise : p1 (nombre de lignes) a gauche, p2 vide au milieu, p3 (total des points) a droite */
+#container_summary {
+    display: flex;
+    justify-content: space-between;
+    background-color: #efefef;
+    padding: 0 10px;
+    font-size: 13px;
+    color: #444;
+}
+
+#container_summary p {
+    margin: 10px 0;
+}
+
+/* etape 5 : formulaire de saisie au-dessus du tableau */
+/* les 3 groupes (label + champ) et le bouton sont alignes sur une ligne */
+#form_container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.form_group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.form_label {
+    font-weight: bold;
+}
+
+.form_field {
+    width: 120px;
+    padding: 4px;
+    border: 1px solid #bbb;
+}
+
+/* etape 6 : mise en forme des boutons */
+/* texte blanc en gras, sans bordure, une couleur par bouton */
+.btn-add, .btn-del, .btn-consol, .btn-valid, .btn-cancel {
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.btn-add {
+    background-color: #00b300;
+}
+
+.btn-consol {
+    background-color: #b8860b;
+}
+
+.btn-del {
+    background-color: #ff0000;
+}
+
+/* le div container_btn aligne les boutons a droite, sous le resume */
+#container_btn {
+    text-align: right;
+    padding: 10px 0;
+}
+
+/* tp6 (php) */
+
+/* les boutons sont maintenant des liens a (ou des button submit) : on les affiche comme des boutons */
+a.btn-add, a.btn-del, a.btn-consol, a.btn-valid, a.btn-cancel {
+    display: inline-block;
+    text-decoration: none;
+}
+
+#container_btn a {
+    margin-left: 4px;
+}
+
+/* boutons ajouter, supprimer, retour et annuler des pages de formulaire : bleu */
+.btn-valid, .btn-cancel {
+    background-color: #0077b6;
+    font-size: 15px;
+    padding: 10px 24px;
+    font-family: inherit;
+}
+
+/* pages formAdd.php, formDelete.php et dataJson.php : champs les uns sous les autres */
+#table_container.form_vertical {
+    width: 400px;
+}
+
+.form_vertical .form_group {
+    display: block;
+    margin-bottom: 14px;
+}
+
+.form_vertical .form_label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+}
+
+.form_vertical .form_field {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form_buttons {
+    margin-top: 20px;
+}
+
+/* messages d erreur de validation (serveur) */
+.erreurs {
+    background: #fdecea;
+    color: #b71c1c;
+    border: 1px solid #f5c6cb;
+    padding: 10px 10px 10px 28px;
+    font-size: 13px;
+}
+
+pre {
+    white-space: pre-wrap;
+    font-size: 13px;
+}
